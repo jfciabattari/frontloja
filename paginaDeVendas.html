@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HardwarePro - Loja de Hardware</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #146eb4;
+            --secondary-color: #ff9900;
+            --success-color: #007600;
+            --danger-color: #cc0c39;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --dark-color: #131921;
+            --light-color: #f8f9fa;
+            --bg-color: #ffffff;
+            --text-color: #0f1111;
+            --card-bg: #ffffff;
+            --header-bg: #131921;
+            --header-text: #ffffff;
+            --subheader-bg: #232f3e;
+            --border-color: #d5d9d9;
+            --hover-color: #f7f7f7;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #66b3ff;
+            --secondary-color: #ffb84d;
+            --bg-color: #0f1111;
+            --text-color: #e9ecef;
+            --card-bg: #1a1d23;
+            --header-bg: #0c0e10;
+            --subheader-bg: #1a1f2c;
+            --border-color: #374151;
+            --hover-color: #23272f;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        /* Header Styles */
+        .navbar {
+            background-color: var(--header-bg);
+            padding: 0.5rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--header-text) !important;
+        }
+
+        .nav-link {
+            color: var(--header-text) !important;
+            font-size: 0.875rem;
+        }
+
+        .subheader {
+            background-color: var(--subheader-bg);
+            padding: 0.5rem 0;
+        }
+
+        .subheader-nav .nav-link {
+            font-size: 0.875rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .subheader-nav .nav-link:hover {
+            border: 1px solid white;
+            border-radius: 2px;
+        }
+
+        .search-form {
+            flex-grow: 1;
+            max-width: 800px;
+        }
+
+        .search-input {
+            border-radius: 4px 0 0 4px;
+            border: none;
+        }
+
+        .search-button {
+            background-color: #febd69;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            color: #111;
+        }
+
+        .search-button:hover {
+            background-color: #f3a847;
+        }
+
+        .location-selector {
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .location-selector .location-icon {
+            font-size: 1rem;
+        }
+
+        .location-selector .location-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-badge {
+            color: #f08804;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(to right, #232f3e, #37475a);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        .hero-carousel img {
+            height: 300px;
+            object-fit: cover;
+        }
+
+        /* Product Cards - SEM DESCONTO ALEATÓRIO */
+        .card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+            background-color: var(--card-bg);
+            height: 100%;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            padding: 15px;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .price-tag {
+            font-weight: bold;
+            color: var(--danger-color);
+            font-size: 1.25rem;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #565959;
+            font-size: 0.875rem;
+        }
+
+        .discount-badge {
+            background-color: #cc0c39;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-left: 5px;
+        }
+
+        .prime-badge {
+            color: #007185;
+            font-size: 0.875rem;
+        }
+
+        .prime-icon {
+            color: #146eb4;
+        }
+
+        .rating {
+            color: #ffa41c;
+            font-size: 0.875rem;
+        }
+
+        .rating-count {
+            color: #007185;
+            font-size: 0.875rem;
+        }
+
+        .stock-badge {
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .stock-high {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+        }
+
+        .stock-medium {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning-color);
+        }
+
+        .stock-low {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background-color: #0e5a93;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 500;
+            color: #111;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e68900;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-group-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .filter-option {
+            margin-bottom: 8px;
+        }
+
+        .form-check-label {
+            font-size: 0.875rem;
+        }
+
+        .price-range {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .price-input {
+            flex: 1;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: #f7f7f7;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb-item a {
+            color: #007185;
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: #565959;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--subheader-bg);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3a4553;
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #ddd;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--header-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1070;
+            display: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1060;
+            min-width: 300px;
+        }
+
+        /* CARRINHO ESTILO AMAZON */
+        .cart-item {
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            padding: 5px;
+            background: white;
+        }
+        
+        .cart-item-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #0066c0;
+            text-decoration: none;
+        }
+        
+        .cart-item-title:hover {
+            text-decoration: underline;
+            color: #c45500;
+        }
+        
+        .cart-item-stock {
+            color: #007600;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .cart-item-price {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 5px;
+        }
+        
+        .quantity-selector {
+            width: 80px;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background: #f0f2f2;
+            margin-top: 10px;
+        }
+        
+        .cart-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .cart-action-btn {
+            background: none;
+            border: none;
+            color: #0066c0;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .cart-action-btn:hover {
+            text-decoration: underline;
+            color: #c45500;
+        }
+        
+        .cart-action-btn.delete {
+            color: #cc0c39;
+        }
+        
+        .cart-summary {
+            background: #f0f2f2;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .cart-subtotal {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0f1111;
+        }
+        
+        .cart-checkout-btn {
+            background: #ffd814;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
+            font-weight: 500;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .cart-checkout-btn:hover {
+            background: #f7ca00;
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        .cart-empty-icon {
+            font-size: 60px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .cart-empty-title {
+            font-size: 24px;
+            color: #0f1111;
+            margin-bottom: 10px;
+        }
+        
+        .cart-empty-text {
+            color: #565959;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-carousel img {
+                height: 200px;
+            }
+            
+            .search-form {
+                margin-top: 10px;
+            }
+            
+            .subheader-nav {
+                overflow-x: auto;
+                white-space: nowrap;
+                flex-wrap: nowrap;
+            }
+            
+            .cart-item-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-cpu-fill"></i> HardwarePro
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="d-flex align-items-center location-selector me-3">
+                    <i class="bi bi-geo-alt-fill location-icon me-1"></i>
+                    <div class="location-text">
+                        <span style="font-size: 0.7rem;">Enviar para</span>
+                        <span style="font-weight: 600;">Brasil</span>
+                    </div>
+                </div>
+                
+                <form class="search-form d-flex" id="searchForm">
+                    <div class="input-group">
+                        <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" id="categoryDropdown">
+                            Todos
+                        </button>
+                        <ul class="dropdown-menu" id="categoryDropdownMenu">
+                            <!-- As categorias serão carregadas dinamicamente -->
+                        </ul>
+                        <input type="text" class="form-control search-input" id="searchInput" placeholder="Buscar produtos de hardware...">
+                        <button class="btn search-button" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <ul class="navbar-nav ms-3">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" id="userMenu">
+                            <div class="d-flex flex-column">
+                                <span style="font-size: 0.7rem;">Olá, Faça login</span>
+                                <span style="font-weight: 600;">Conta e Listas</span>
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu" id="userDropdown">
+                            <li><a class="dropdown-item" href="#" id="loginLink">Fazer login</a></li>
+                            <li><a class="dropdown-item" href="#" id="registerLink">Criar conta</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Lista de desejos</a></li>
+                            <li><a class="dropdown-item" href="#" id="logoutLink" style="display: none;">Sair</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <div class="d-flex flex-column">
+                                <span style="font-size: 0.7rem;">Devoluções</span>
+                                <span style="font-weight: 600;">e Pedidos</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                            <i class="bi bi-cart3" style="font-size: 1.5rem;"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" id="cartCount">0</span>
+                            <span style="font-weight: 600;" class="cart-badge">Carrinho</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn theme-toggle ms-2" id="themeToggle">
+                            <i class="bi bi-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Subheader -->
+    <div class="subheader">
+        <div class="container">
+            <ul class="nav subheader-nav" id="categoryNav">
+                <!-- As categorias serão carregadas dinamicamente -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="container mt-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Início</a></li>
+                <li class="breadcrumb-item"><a href="#">Hardware</a></li>
+                <li class="breadcrumb-item"><a href="#">Componentes</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Processadores</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://via.placeholder.com/1200x300/232f3e/ffffff?text=Ofertas+em+Processadores" class="d-block w-100 rounded" alt="Ofertas em Processadores">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://via.placeholder.com/1200x300/37475a/ffffff?text=Placas+de+Vídeo+com+Desconto" class="d-block w-100 rounded" alt="Placas de Vídeo com Desconto">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://via.placeholder.com/1200x300/146eb4/ffffff?text=Memórias+RAM+em+Promoção" class="d-block w-100 rounded" alt="Memórias RAM em Promoção">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Próximo</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-lg-3">
+                <div class="filter-section">
+                    <h5 class="filter-title">Filtrar por</h5>
+                    
+                    <div class="filter-group">
+                        <h6 class="filter-group-title">Categoria</h6>
+                        <div id="categoryFilters">
+                            <!-- As categorias serão carregadas dinamicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h6 class="filter-group-title">Preço</h6>
+                        <div class="price-range">
+                            <input type="number" class="form-control price-input" id="minPrice" placeholder="Mín" min="0">
+                            <span>-</span>
+                            <input type="number" class="form-control price-input" id="maxPrice" placeholder="Máx" min="0">
+                        </div>
+                        <button class="btn btn-primary btn-sm" id="applyPriceFilter">Aplicar</button>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h6 class="filter-group-title">Marca</h6>
+                        <div id="brandFilters">
+                            <!-- Marcas serão carregadas dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Section -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="mb-0" id="productsTitle">Componentes de Hardware</h2>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" id="sortDropdown">
+                            Ordenar por: Recomendados
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" data-sort="recomendados">Recomendados</a></li>
+                            <li><a class="dropdown-item" href="#" data-sort="preco-asc">Preço: menor para maior</a></li>
+                            <li><a class="dropdown-item" href="#" data-sort="preco-desc">Preço: maior para menor</a></li>
+                            <li><a class="dropdown-item" href="#" data-sort="avaliacao">Avaliações</a></li>
+                            <li><a class="dropdown-item" href="#" data-sort="novos">Lançamentos</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="productsContainer" class="row">
+                    <!-- Os produtos serão carregados aqui via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification" style="display: none;">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>Sucesso!</strong> Produto adicionado ao carrinho.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5 class="footer-title">Conheça-nos</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Sobre a HardwarePro</a></li>
+                        <li><a href="#">Informações corporativas</a></li>
+                        <li><a href="#">Carreiras</a></li>
+                        <li><a href="#">Comunidade</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Ganhe dinheiro conosco</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Venda na HardwarePro</a></li>
+                        <li><a href="#">Proteja e construa sua marca</a></li>
+                        <li><a href="#">Seja um Associado</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Pagamento</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Cartões de crédito</a></li>
+                        <li><a href="#">Cartões de débito</a></li>
+                        <li><a href="#">Boleto</a></li>
+                        <li><a href="#">PIX</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="footer-title">Deixe-nos ajudá-lo</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Sua conta</a></li>
+                        <li><a href="#">Frete e prazo de entrega</a></li>
+                        <li><a href="#">Devoluções e reembolsos</a></li>
+                        <li><a href="#">Ajuda</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; 2023 HardwarePro. Todos os direitos reservados.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a href="#" class="text-light me-3">Condições de Uso</a>
+                        <a href="#" class="text-light me-3">Política de Privacidade</a>
+                        <a href="#" class="text-light">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalLabel">Detalhes do Produto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="product-gallery">
+                                <img id="modalProductImage" src="" class="img-fluid rounded" alt="Produto">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="product-details">
+                                <h3 id="modalProductName" class="fw-bold"></h3>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="rating me-2" id="modalProductRating">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                    </span>
+                                    <span class="rating-count" id="modalProductRatingCount">(1234)</span>
+                                </div>
+                                <div class="product-price mb-2" id="modalProductPrice"></div>
+                                <div class="mb-3">
+                                    <span class="prime-badge">
+                                        <i class="bi bi-truck prime-icon"></i>
+                                        <strong>Entrega GRÁTIS</strong> para seu CEP
+                                    </span>
+                                </div>
+                                <p class="product-description" id="modalProductDescription"></p>
+                                
+                                <h5>Especificações</h5>
+                                <ul class="specs-list" id="modalProductSpecs">
+                                    <!-- As especificações serão preenchidas via JavaScript -->
+                                </ul>
+                                
+                                <div class="d-grid gap-2 d-md-flex mt-4">
+                                    <button class="btn btn-primary flex-fill" id="addToCartBtn">
+                                        <i class="bi bi-cart-plus"></i> Adicionar ao Carrinho
+                                    </button>
+                                    <button class="btn btn-secondary" id="buyNowBtn">
+                                        <i class="bi bi-lightning-charge"></i> Comprar agora
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrinho Offcanvas - ESTILO AMAZON -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel" style="width: 400px;">
+        <div class="offcanvas-header" style="border-bottom: 1px solid #ddd;">
+            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+                Carrinho de Compras
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div id="cartItemsContainer">
+                <div class="cart-empty" id="emptyCartMessage">
+                    <div class="cart-empty-icon">
+                        <i class="bi bi-cart"></i>
+                    </div>
+                    <h3 class="cart-empty-title">Seu carrinho está vazio</h3>
+                    <p class="cart-empty-text">Adicione produtos para continuar</p>
+                    <button class="btn btn-outline-primary" data-bs-dismiss="offcanvas">
+                        Continuar comprando
+                    </button>
+                </div>
+            </div>
+            
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal (1 item):</span>
+                    <span class="cart-subtotal" id="cartSubtotal">R$ 0,00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Frete:</span>
+                    <span id="cartShipping">R$ 0,00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 fw-bold">
+                    <span>Total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+                <button class="btn cart-checkout-btn" id="checkoutBtn">
+                    <i class="bi bi-credit-card"></i> Finalizar compra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Sistema de Carrinho - ESTILO AMAZON
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let allProducts = [];
+
+        // BASE URL da API
+        const API_BASE_URL = 'http://localhost:3000/api';
+
+        // Função para formatar preço
+        function formatPrice(price) {
+            if (!price) return 'R$ 0,00';
+            return 'R$ ' + parseFloat(price).toFixed(2).replace('.', ',');
+        }
+
+        // Função para construir URL da imagem
+        function buildImageUrl(produto) {
+            if (produto.imagem_url && produto.imagem_url.startsWith('http')) {
+                return produto.imagem_url;
+            }
+            
+            if (produto.imagem_filename) {
+                return `http://localhost:3000/uploads/${produto.imagem_filename}`;
+            }
+            
+            return 'https://via.placeholder.com/300x300/6c757d/ffffff?text=Sem+Imagem';
+        }
+
+        // Função para atualizar o contador do carrinho
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Função para adicionar produto ao carrinho
+        function addToCart(produto, quantity = 1) {
+            const existingItemIndex = cart.findIndex(item => item.id === produto.id);
+            
+            if (existingItemIndex !== -1) {
+                // Atualizar quantidade se já existe
+                cart[existingItemIndex].quantity += quantity;
+                showNotification('Quantidade atualizada no carrinho!', 'info');
+            } else {
+                // Adicionar novo item
+                cart.push({
+                    id: produto.id,
+                    nome: produto.nome,
+                    preco: parseFloat(produto.preco),
+                    imagem_url: buildImageUrl(produto),
+                    categoria: produto.categoria,
+                    estoque: produto.estoque || 10,
+                    quantity: quantity
+                });
+                showNotification('Produto adicionado ao carrinho!');
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Função para remover produto do carrinho
+        function removeFromCart(productId) {
+            if (confirm('Tem certeza que deseja remover este item do carrinho?')) {
+                cart = cart.filter(item => item.id !== productId);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                updateCartDisplay();
+                showNotification('Item removido do carrinho', 'info');
+            }
+        }
+
+        // Função para atualizar quantidade no carrinho
+        function updateQuantity(productId, newQuantity) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                if (newQuantity <= 0) {
+                    removeFromCart(productId);
+                    return;
+                }
+                
+                // Verificar estoque máximo
+                const produto = allProducts.find(p => p.id === productId);
+                const estoqueMaximo = produto ? produto.estoque : 10;
+                
+                if (newQuantity > estoqueMaximo) {
+                    showNotification(`Estoque máximo: ${estoqueMaximo} unidades`, 'warning');
+                    newQuantity = estoqueMaximo;
+                }
+                
+                cart[itemIndex].quantity = newQuantity;
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                updateCartDisplay();
+            }
+        }
+
+        // Função para atualizar a exibição do carrinho - ESTILO AMAZON
+        function updateCartDisplay() {
+            const cartContainer = document.getElementById('cartItemsContainer');
+            const cartSummary = document.getElementById('cartSummary');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartSummary.style.display = 'none';
+                cartContainer.innerHTML = '';
+                cartContainer.appendChild(emptyCartMessage);
+                return;
+            }
+            
+            emptyCartMessage.style.display = 'none';
+            cartSummary.style.display = 'block';
+            
+            let subtotal = 0;
+            let totalItems = 0;
+            let html = '';
+            
+            cart.forEach(item => {
+                const itemTotal = item.preco * item.quantity;
+                subtotal += itemTotal;
+                totalItems += item.quantity;
+                
+                // Opções de quantidade (1-10)
+                let quantityOptions = '';
+                for (let i = 1; i <= Math.min(10, item.estoque || 10); i++) {
+                    quantityOptions += `<option value="${i}" ${i === item.quantity ? 'selected' : ''}>${i}</option>`;
+                }
+                
+                html += `
+                    <div class="cart-item">
+                        <div class="row g-3">
+                            <div class="col-4">
+                                <img src="${item.imagem_url || 'https://via.placeholder.com/120x120/6c757d/ffffff?text=Produto'}" 
+                                     class="cart-item-image img-fluid" 
+                                     alt="${item.nome}"
+                                     onerror="this.src='https://via.placeholder.com/120x120/6c757d/ffffff?text=Produto'">
+                            </div>
+                            <div class="col-8">
+                                <a href="#" class="cart-item-title" onclick="visualizarProduto(${item.id}); return false;">
+                                    ${item.nome}
+                                </a>
+                                <div class="cart-item-stock">
+                                    <i class="bi bi-check-circle"></i> Em estoque
+                                </div>
+                                <div class="cart-item-price">
+                                    ${formatPrice(item.preco)}
+                                </div>
+                                
+                                <select class="quantity-selector" onchange="updateQuantity(${item.id}, this.value)">
+                                    ${quantityOptions}
+                                </select>
+                                
+                                <div class="cart-actions">
+                                    <button class="cart-action-btn" onclick="visualizarProduto(${item.id})">
+                                        <i class="bi bi-pencil"></i> Editar
+                                    </button>
+                                    <button class="cart-action-btn delete" onclick="removeFromCart(${item.id})">
+                                        <i class="bi bi-trash"></i> Excluir
+                                    </button>
+                                    <button class="cart-action-btn" onclick="addToCart(${item}, 1)">
+                                        <i class="bi bi-plus-circle"></i> Adicionar mais
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartContainer.innerHTML = html;
+            
+            // Calcular frete
+            const shipping = subtotal > 500 ? 0 : 15.90;
+            const total = subtotal + shipping;
+            
+            // Atualizar resumo
+            document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+            document.getElementById('cartSubtotal').previousElementSibling.textContent = 
+                `Subtotal (${totalItems} ${totalItems === 1 ? 'item' : 'itens'}):`;
+            document.getElementById('cartShipping').textContent = shipping === 0 ? 'GRÁTIS' : formatPrice(shipping);
+            document.getElementById('cartTotal').textContent = formatPrice(total);
+        }
+
+        // Função para mostrar notificação
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const alert = notification.querySelector('.alert');
+            
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.querySelector('strong').textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Sistema de Login/Usuário simplificado
+        function isUserLoggedIn() {
+            return localStorage.getItem('userLoggedIn') === 'true';
+        }
+
+        function updateUserMenu() {
+            const loginLink = document.getElementById('loginLink');
+            const logoutLink = document.getElementById('logoutLink');
+            const userMenu = document.getElementById('userMenu');
+            
+            if (isUserLoggedIn()) {
+                const userName = localStorage.getItem('userName') || 'Usuário';
+                userMenu.querySelector('span:first-child').textContent = `Olá, ${userName}`;
+                loginLink.style.display = 'none';
+                logoutLink.style.display = 'block';
+            } else {
+                userMenu.querySelector('span:first-child').textContent = 'Olá, Faça login';
+                loginLink.style.display = 'block';
+                logoutLink.style.display = 'none';
+            }
+        }
+
+        // Função para carregar produtos
+        async function carregarProdutos() {
+            const container = document.getElementById('productsContainer');
+            
+            try {
+                document.getElementById('loadingOverlay').style.display = 'flex';
+                
+                const response = await fetch(`${API_BASE_URL}/products/`);
+                const result = await response.json();
+                
+                if (result.success && result.data && result.data.length > 0) {
+                    allProducts = result.data;
+                    exibirProdutos(allProducts);
+                } else {
+                    // Dados de exemplo
+                    allProducts = [
+                        {
+                            id: 1,
+                            nome: "Processador Intel Core i5 10400F",
+                            descricao: "Processador Intel Core i5 10ª geração, 6 núcleos, 12 threads, 2.9GHz a 4.3GHz",
+                            preco: 899.90,
+                            categoria: "Processadores",
+                            estoque: 15,
+                            condicao: "novo",
+                            imagem_filename: "processador_intel_i5.jpg"
+                        },
+                        {
+                            id: 2,
+                            nome: "Placa de Vídeo RTX 3060 12GB",
+                            descricao: "Placa de vídeo NVIDIA GeForce RTX 3060, 12GB GDDR6",
+                            preco: 2499.90,
+                            categoria: "Placas de Vídeo",
+                            estoque: 8,
+                            condicao: "novo",
+                            imagem_filename: "rtx_3060.jpg"
+                        },
+                        {
+                            id: 3,
+                            nome: "Memória RAM 16GB DDR4 3200MHz",
+                            descricao: "Kit 2x8GB Memória RAM DDR4 3200MHz",
+                            preco: 349.90,
+                            categoria: "Memórias RAM",
+                            estoque: 25,
+                            condicao: "novo",
+                            imagem_filename: "ram_16gb.jpg"
+                        }
+                    ];
+                    exibirProdutos(allProducts);
+                }
+            } catch (error) {
+                console.error('Erro ao carregar produtos:', error);
+                container.innerHTML = `
+                    <div class="col-12 text-center">
+                        <div class="alert alert-danger">
+                            <i class="bi bi-x-circle"></i>
+                            Erro ao carregar produtos. Tente novamente mais tarde.
+                        </div>
+                    </div>
+                `;
+            } finally {
+                document.getElementById('loadingOverlay').style.display = 'none';
+            }
+        }
+
+        // Função para exibir os produtos - SEM DESCONTOS ALEATÓRIOS
+        function exibirProdutos(produtos) {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = '';
+            
+            if (produtos.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center">
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            Nenhum produto encontrado.
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            produtos.forEach(produto => {
+                // Determinar estoque
+                let stockClass = 'stock-high';
+                let stockText = 'Em Estoque';
+                
+                if (produto.estoque < 5) {
+                    stockClass = 'stock-low';
+                    stockText = 'Últimas Unidades';
+                } else if (produto.estoque < 10) {
+                    stockClass = 'stock-medium';
+                    stockText = 'Estoque Baixo';
+                }
+
+                // Badge de condição
+                let conditionBadge = '';
+                if (produto.condicao) {
+                    switch(produto.condicao) {
+                        case 'novo':
+                            conditionBadge = '<span class="badge bg-success ms-1">Novo</span>';
+                            break;
+                        case 'usado':
+                            conditionBadge = '<span class="badge bg-warning ms-1">Usado</span>';
+                            break;
+                        case 'recondicionado':
+                            conditionBadge = '<span class="badge bg-info ms-1">Recondicionado</span>';
+                            break;
+                    }
+                }
+                
+                // URL da imagem
+                let imagemUrl = buildImageUrl(produto);
+                
+                // SEM DESCONTO ALEATÓRIO - usar apenas preço real
+                const preco = parseFloat(produto.preco || 0);
+                
+                // Criar card do produto
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-xl-4';
+                col.innerHTML = `
+                    <div class="card h-100">
+                        <img src="${imagemUrl}" class="product-image card-img-top" alt="${produto.nome}" 
+                             onerror="this.src='https://via.placeholder.com/300x300/6c757d/ffffff?text=Sem+Imagem'">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">${produto.nome} ${conditionBadge}</h5>
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="rating me-2">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </span>
+                                <span class="rating-count">(${Math.floor(Math.random() * 1000) + 100})</span>
+                            </div>
+                            <div class="price-tag mb-2">${formatPrice(preco)}</div>
+                            <div class="mb-2">
+                                <span class="prime-badge">
+                                    <i class="bi bi-truck prime-icon"></i>
+                                    <strong>Entrega GRÁTIS</strong>
+                                </span>
+                            </div>
+                            <p class="card-text flex-grow-1">${produto.descricao ? produto.descricao.substring(0, 100) + '...' : 'Descrição não disponível.'}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="stock-badge ${stockClass}">${stockText}</span>
+                                <button class="btn btn-primary btn-sm" onclick="visualizarProduto(${produto.id})">
+                                    <i class="bi bi-eye"></i> Ver Detalhes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(col);
+            });
+        }
+
+        // Função para visualizar produto
+        async function visualizarProduto(idProduto) {
+            try {
+                const produto = allProducts.find(p => p.id === idProduto);
+                if (!produto) {
+                    showNotification('Produto não encontrado', 'danger');
+                    return;
+                }
+                
+                abrirModal(produto);
+            } catch (error) {
+                console.error('Erro ao carregar produto:', error);
+                showNotification('Erro ao carregar detalhes do produto', 'danger');
+            }
+        }
+
+        // Função para abrir modal com detalhes
+        function abrirModal(produto) {
+            // Preencher dados
+            document.getElementById('modalProductName').textContent = produto.nome;
+            document.getElementById('modalProductPrice').textContent = formatPrice(produto.preco);
+            document.getElementById('modalProductDescription').textContent = produto.descricao || 'Descrição não disponível.';
+            
+            // Imagem
+            let imagemUrl = buildImageUrl(produto);
+            document.getElementById('modalProductImage').src = imagemUrl;
+            
+            // Especificações
+            const specsList = document.getElementById('modalProductSpecs');
+            specsList.innerHTML = '';
+            
+            const especificacoes = [
+                `Estoque: ${produto.estoque} unidades`,
+                `Categoria: ${produto.categoria || 'Não especificada'}`,
+                `Condição: ${produto.condicao === 'novo' ? 'Novo' : produto.condicao === 'usado' ? 'Usado' : 'Recondicionado'}`
+            ];
+            
+            especificacoes.forEach(spec => {
+                const li = document.createElement('li');
+                li.textContent = spec;
+                specsList.appendChild(li);
+            });
+            
+            // Botão adicionar ao carrinho
+            document.getElementById('addToCartBtn').onclick = function() {
+                addToCart(produto, 1);
+                const modal = bootstrap.Modal.getInstance(document.getElementById('productModal'));
+                if (modal) modal.hide();
+            };
+            
+            // Botão comprar agora
+            document.getElementById('buyNowBtn').onclick = function() {
+                addToCart(produto, 1);
+                const modal = bootstrap.Modal.getInstance(document.getElementById('productModal'));
+                if (modal) modal.hide();
+                
+                // Abrir carrinho
+                const cartOffcanvas = new bootstrap.Offcanvas(document.getElementById('cartOffcanvas'));
+                cartOffcanvas.show();
+            };
+            
+            // Abrir modal
+            const modal = new bootstrap.Modal(document.getElementById('productModal'));
+            modal.show();
+        }
+
+        // Sistema de Checkout
+        async function finalizarCompra() {
+            if (cart.length === 0) {
+                showNotification('Adicione produtos ao carrinho primeiro!', 'warning');
+                return;
+            }
+            
+            // Verificar se está logado
+            if (!isUserLoggedIn()) {
+                showNotification('Faça login para finalizar a compra', 'warning');
+                
+                // Simular login
+                const email = prompt('Digite seu email:');
+                if (email) {
+                    localStorage.setItem('userLoggedIn', 'true');
+                    localStorage.setItem('userName', email.split('@')[0] || 'Usuário');
+                    updateUserMenu();
+                    showNotification('Login realizado! Pode finalizar a compra.');
+                }
+                return;
+            }
+            
+            // Calcular total
+            const subtotal = cart.reduce((sum, item) => sum + (item.preco * item.quantity), 0);
+            const shipping = subtotal > 500 ? 0 : 15.90;
+            const total = subtotal + shipping;
+            
+            // Confirmar compra
+            if (confirm(`Confirmar compra?\n\nTotal: ${formatPrice(total)}\nItens: ${cart.length}\nQuantidade total: ${cart.reduce((sum, item) => sum + item.quantity, 0)}`)) {
+                // Simular processamento
+                document.getElementById('loadingOverlay').style.display = 'flex';
+                
+                setTimeout(() => {
+                    document.getElementById('loadingOverlay').style.display = 'none';
+                    
+                    // Gerar número do pedido
+                    const numeroPedido = 'PED-' + Date.now().toString().slice(-8);
+                    
+                    // Mostrar sucesso
+                    showNotification(`Compra realizada com sucesso! Número do pedido: ${numeroPedido}`, 'success');
+                    
+                    // Limpar carrinho
+                    cart = [];
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+                    updateCartDisplay();
+                    
+                    // Fechar offcanvas
+                    const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('cartOffcanvas'));
+                    if (offcanvas) offcanvas.hide();
+                    
+                    // Mostrar resumo
+                    alert(`✅ Pedido confirmado!\n\n📦 Número: ${numeroPedido}\n💰 Total: ${formatPrice(total)}\n📧 Enviaremos o rastreamento para seu email.\n\nObrigado por comprar na HardwarePro!`);
+                }, 1500);
+            }
+        }
+
+        // Tema claro/escuro
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const icon = this.querySelector('i');
+            
+            if (currentTheme === 'dark') {
+                document.body.removeAttribute('data-theme');
+                icon.className = 'bi bi-moon';
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                icon.className = 'bi bi-sun';
+            }
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar dados iniciais
+            carregarProdutos();
+            updateCartCount();
+            updateCartDisplay();
+            updateUserMenu();
+            
+            // Configurar checkout
+            document.getElementById('checkoutBtn').addEventListener('click', finalizarCompra);
+            
+            // Atualizar carrinho quando abrir
+            document.getElementById('cartOffcanvas').addEventListener('show.bs.offcanvas', updateCartDisplay);
+            
+            // Busca simples
+            document.getElementById('searchForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const termo = document.getElementById('searchInput').value.toLowerCase().trim();
+                if (termo) {
+                    const resultados = allProducts.filter(p => 
+                        p.nome.toLowerCase().includes(termo) ||
+                        p.descricao.toLowerCase().includes(termo) ||
+                        p.categoria.toLowerCase().includes(termo)
+                    );
+                    exibirProdutos(resultados);
+                    showNotification(`${resultados.length} produtos encontrados para "${termo}"`, 'info');
+                }
+            });
+            
+            // Login simplificado
+            document.getElementById('loginLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = prompt('Digite seu email:');
+                if (email) {
+                    localStorage.setItem('userLoggedIn', 'true');
+                    localStorage.setItem('userName', email.split('@')[0] || 'Usuário');
+                    updateUserMenu();
+                    showNotification('Login realizado com sucesso!');
+                }
+            });
+            
+            // Logout
+            document.getElementById('logoutLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('userLoggedIn');
+                localStorage.removeItem('userName');
+                updateUserMenu();
+                showNotification('Logout realizado!');
+            });
+            
+            // Ordenação
+            document.querySelectorAll('.dropdown-item[data-sort]').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const metodo = this.getAttribute('data-sort');
+                    const produtosOrdenados = [...allProducts];
+                    
+                    switch(metodo) {
+                        case 'preco-asc':
+                            produtosOrdenados.sort((a, b) => a.preco - b.preco);
+                            break;
+                        case 'preco-desc':
+                            produtosOrdenados.sort((a, b) => b.preco - a.preco);
+                            break;
+                        case 'avaliacao':
+                            produtosOrdenados.sort((a, b) => (b.avaliacao || 0) - (a.avaliacao || 0));
+                            break;
+                    }
+                    
+                    exibirProdutos(produtosOrdenados);
+                    document.getElementById('sortDropdown').textContent = `Ordenar por: ${this.textContent}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
